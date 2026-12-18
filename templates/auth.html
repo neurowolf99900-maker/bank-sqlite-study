@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Регистрация' if mode == 'register' else 'Вход' }} · Мой банк{% endblock %}
+{% block content %}
+    <div class="auth-layout">
+        <section class="auth-visual" aria-hidden="true">
+            <div class="auth-visual-copy">
+                <span class="eyebrow eyebrow-light"><span class="status-dot"></span> Мой банк</span>
+                <h2>Личный кабинет</h2>
+                <p>Баланс счёта, пополнение и переводы в одном месте.</p>
+            </div>
+            <div class="auth-art">
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+                <div class="art-card">
+                    <span class="art-card-brand">{{ icon('bank') }} Мой банк</span>
+                    <span class="art-card-chip"></span>
+                    <span class="art-card-bottom">BYN <span>•••• ••••</span></span>
+                </div>
+            </div>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-tabs" aria-label="Выбор формы">
+                <a class="{{ 'active' if mode == 'login' else '' }}" href="{{ url_for('login') }}" {% if mode == 'login' %}aria-current="page"{% endif %}>Вход</a>
+                <a class="{{ 'active' if mode == 'register' else '' }}" href="{{ url_for('register') }}" {% if mode == 'register' %}aria-current="page"{% endif %}>Регистрация</a>
+            </div>
+            <h1>{{ 'Регистрация' if mode == 'register' else 'Вход в кабинет' }}</h1>
+            <p class="auth-description">{{ 'Создай учётную запись, чтобы открыть личный кабинет.' if mode == 'register' else 'Введи почту и пароль своей учётной записи.' }}</p>
+            {% if message %}<p class="notice notice-error" role="alert">{{ message }}</p>{% endif %}
+            <form method="post" action="{{ url_for('register') if mode == 'register' else url_for('login') }}" class="auth-form">
+                <label for="email">Почта</label>
+                <input id="email" type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+                <label for="password">Пароль</label>
+                <input id="password" type="password" name="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" required>
+                <button class="button button-primary auth-submit" type="submit">{{ 'Зарегистрироваться' if mode == 'register' else 'Войти' }} {{ icon('arrow') }}</button>
+            </form>
+            <p class="auth-switch">
+                {% if mode == 'register' %}
+                    Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>
+                {% else %}
+                    Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+                {% endif %}
+            </p>
+        </section>
+    </div>
+{% endblock %}
+@@

@@ -1,0 +1,19 @@
+<section class="panel">
+    <div class="panel-heading">
+        <h2>Курсы валют</h2>
+        {{ icon('globe') }}
+    </div>
+    {% if rates %}
+        <div class="rate-list">
+            {% for code, rate in rates.items() %}
+                <div class="rate">
+                    <span>{{ code }}</span>
+                    <strong>{{ "%.4f"|format(rate) }} BYN</strong>
+                </div>
+            {% endfor %}
+        </div>
+        <p class="empty-text">Источник — официальный курс НБРБ.</p>
+    {% else %}
+        <p class="empty-text">Курс валют пока недоступен.</p>
+    {% endif %}
+</section>
